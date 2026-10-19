@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.bg-img { object-position: 64% 50%; transform: scale(1.12) translateY(-7%); transform-origin: 66% 55%; filter: contrast(1.1) saturate(1.05) brightness(1.05); }
+.shade { background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 45%, rgba(0,0,0,.85) 66%, rgba(0,0,0,.95) 100%); }
+h2 { font-size: 104px; }
+.sub { margin-top: 18px; font-size: 32px; color: rgba(255,255,255,.85); }
+.steps { margin-top: auto; display: grid; grid-template-columns: 210px 1fr; row-gap: 34px; align-items: baseline; }
+.steps dt { font-weight: 800; font-size: 44px; letter-spacing: -0.02em; color: var(--orange); }
+.steps dd { font-family: 'Inter'; font-size: 31px; line-height: 1.36; font-weight: 500; }
+.note { margin-top: 40px; display: flex; justify-content: space-between; align-items: flex-end; }
+.note p { font-size: 23px; color: rgba(255,255,255,.7); max-width: 640px; }
+</style></head><body>
+<div class="slide">
+  <img class="bg-img" src="assets/balanza.jpg">
+  <div class="shade"></div><div class="vignette"></div><div class="grain"></div>
+  <div class="content">
+    <h2 class="h">El test de<br>la balanza.</h2>
+    <p class="body sub">Una hora, una balanza y una libreta.</p>
+    <dl class="steps">
+      <dt>Antes</dt><dd>Orinás, te pesás sin ropa y anotás el número.</dd>
+      <dt>Durante</dt><dd>60 minutos corriendo o pedaleando a ritmo de carrera. Anotá todo lo que tomás.</dd>
+      <dt>Después</dt><dd>Te secás el sudor y te pesás otra vez sin ropa, antes de ir al baño.</dd>
+    </dl>
+    <div class="note">
+      <p class="small">Hacelo a la hora y con el calor de tu carrera. El número cambia con el clima.</p>
+      <img class="logo" src="assets/logo-blanco.png" style="width:130px">
+    </div>
+  </div>
+</div></body></html>

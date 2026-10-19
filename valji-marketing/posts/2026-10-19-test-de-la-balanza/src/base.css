@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+:root { --ink: #0F172A; --blue: #0070f3; --orange: #F4A845; --warm: #1A0F02; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; font-family: 'Outfit', sans-serif; color: #fff; }
+body.story, body.story .slide { height: 1920px; }
+.slide { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+
+/* Foto a sangre con gradación de cine: contraste alto, color contenido */
+.bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.08) saturate(0.92); }
+.shade { position: absolute; inset: 0; pointer-events: none; }
+.vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 85% 75% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%); }
+.grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.08; mix-blend-mode: overlay; z-index: 3;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+.content { position: absolute; inset: 0; padding: 76px; display: flex; flex-direction: column; z-index: 4; }
+.h { font-weight: 800; letter-spacing: -0.035em; line-height: 0.96; }
+.o { color: var(--orange); }
+.body { font-family: 'Inter', sans-serif; font-size: 33px; line-height: 1.38; font-weight: 500; }
+.small { font-family: 'Inter', sans-serif; font-size: 24px; line-height: 1.4; font-weight: 500; }
+.label { font-family: 'Inter', sans-serif; font-size: 22px; font-weight: 700; color: var(--orange); }
+.num { font-weight: 900; letter-spacing: -0.055em; line-height: 0.8; }
+.logo { width: 170px; height: auto; display: block; }
+.bottom-row { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; }
+.swipe { font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 600; }
+
+/* Producto sobre foto con sombra dura, sin desenfoque: se ve impreso, no flotando */
+.prod { position: absolute; filter: drop-shadow(14px 16px 0 rgba(0,0,0,.5)); z-index: 4; }
+.prod img { display: block; width: 100%; height: auto; }

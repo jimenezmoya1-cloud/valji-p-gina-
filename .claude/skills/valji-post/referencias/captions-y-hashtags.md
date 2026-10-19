@@ -138,9 +138,9 @@ Usar cuando hay un código con fecha límite o cantidad limitada. El código y l
 
 ### Cómo usarlos
 
-Usá entre 10 y 20 hashtags por post. Mezclá los tres grupos: marca + nicho + Costa Rica. Agregá 1-2 hashtags de deporte específico cuando el post sea para un perfil concreto.
+**Siempre exactamente 6 hashtags por post** (preferencia del dueño). Ni más ni menos. El criterio con solo 6: **2 fijos de marca** (#Valji, #ValjiCR) + **4 que rotan** según el tema del post (producto, nicho o deporte, Costa Rica).
 
-No repitas los mismos 15 hashtags en cada post — Instagram lo penaliza. Rotá dentro del banco.
+No repitas los mismos 6 en cada post: Instagram penaliza el set idéntico. Mantené fijos los 2 de marca y rotá los otros 4 desde el banco de abajo según el público y el producto.
 
 ---
 

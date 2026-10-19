@@ -1,35 +1,39 @@
 ---
 name: valji-post
-description: Genera un paquete completo de contenido para un post nuevo de Instagram de Valji — prompt de imagen para ChatGPT, caption, promo/rifa, formato y logística — orientado a ventas. Usar cuando el usuario escriba /valji-post o pida una propuesta de post, contenido o publicación para el Instagram de Valji (@valjicr).
+description: Genera un paquete completo para un post nuevo de Instagram de Valji (@valjicr) orientado a ventas, con el creative ya renderizado en HTML sobre fotos cinematográficas de Unsplash, caption, 6 hashtags, promo o rifa si aplica y logística. Por defecto sigue la receta del post útil y compartible ("El test de la balanza", 2026-10-19). Usar cuando el usuario escriba /valji-post o pida una propuesta de post, carrusel, contenido o publicación para el Instagram de Valji, incluso si dice "que sea útil", "que se vuelva viral" o "con fotos de Unsplash".
 ---
 
 ## Propósito y requisitos
 
-Esta skill genera un paquete de contenido completo para un post de Instagram de @valjicr, orientado a ventas. El resultado cubre todos los elementos necesarios para publicar: concepto, prompt de imagen para ChatGPT, caption, mecánica de promo o rifa si aplica, y logística de publicación.
+Esta skill genera un paquete de contenido completo para un post de Instagram de @valjicr, orientado a ventas. El resultado cubre todo lo necesario para publicar: concepto, láminas finales renderizadas, caption, mecánica de promo o rifa si aplica, y logística de publicación.
 
 **Requisito previo obligatorio:** debe existir el archivo `valji-marketing/MARCA.md`. Si no existe, avisá al usuario con este mensaje: "El documento maestro de marca `valji-marketing/MARCA.md` no existe. Necesitás crearlo primero para que la rutina pueda funcionar." y detené la ejecución.
 
 ---
 
+## La vara: el post del 2026-10-19
+
+Danny calificó el carrusel **"El test de la balanza"** como el mejor post hecho hasta ahora y pidió usarlo de modelo. Antes de diseñar, abrí:
+
+- `valji-marketing/posts/2026-10-19-test-de-la-balanza.md` (el paquete)
+- `valji-marketing/posts/2026-10-19-test-de-la-balanza/final/vista-previa-carrusel.jpg` (cómo se ve)
+- `valji-marketing/posts/2026-10-19-test-de-la-balanza/src/` (el código: copiar `base.css` y `render.sh`)
+
+La receta está escrita en `referencias/post-util-viral.md`. En corto: **un test casero que le da al seguidor su propio número**, convertido en un plan concreto, con STEPPS de *Contagious* puntuado, fotos de Unsplash de cine a sangre, una composición distinta por lámina, producto real con sombra dura, datos con fuente y un CTA consultivo ("mandanos tu número") atado a una fecha real.
+
+Si el post de turno es de otro pilar (producto directo, promo), mantené el mismo estándar de creative y de rigor aunque cambie el arco.
+
+---
+
 ## Flujo de trabajo
 
-1. **Cargar el cerebro.** Leer `valji-marketing/MARCA.md` completo. Si no
-   existe, avisar y detenerse.
-2. **Revisar el historial.** Listar `valji-marketing/posts/` y leer los 3-5
-   posts más recientes para conocer los temas ya usados. Listar y revisar
-   `valji-marketing/fotos/` y las fotos de producto en `assets/img/productos/`.
-3. **Intentar leer Instagram.** Buscar en la web actividad reciente de
-   @valjicr e intentar un fetch de `instagram.com/valjicr`. Si el resultado es
-   pobre o vacío, usar el snapshot de la sección 8 de `MARCA.md` + el historial
-   y hacerle UNA pregunta corta al usuario: "¿Qué publicaste en los últimos
-   días?". Nunca inventar datos ni detener la rutina por esto.
-4. **Decidir el post.** Elegir tema + objetivo de venta + formato (imagen,
-   carrusel o reel), rotando entre los 4 pilares de contenido (ver más abajo)
-   respecto a lo publicado recientemente.
-5. **Generar el paquete completo** (ver "El paquete de salida"), aplicando las
-   guías de `referencias/`.
-6. **Guardar y mostrar.** Escribir el paquete en
-   `valji-marketing/posts/AAAA-MM-DD-<tema>.md` y presentárselo al usuario.
+1. **Cargar el cerebro.** Leer `valji-marketing/MARCA.md` completo. Si no existe, avisar y detenerse. Para datos de producto (precio, sabores, agotados, marcas activas) la fuente viva es `app.js`: `MARCA.md` puede listar marcas ya archivadas.
+2. **Revisar el historial.** Listar `valji-marketing/posts/` y leer los 3 a 5 posts más recientes para conocer temas, productos y pilares ya usados. Revisar `valji-marketing/PENDIENTES.md`.
+3. **Intentar leer Instagram.** Buscar en la web actividad reciente de @valjicr e intentar un fetch de `instagram.com/valjicr`. Si el resultado es pobre o vacío, usar el snapshot de la sección 8 de `MARCA.md` + el historial y la memoria del proyecto. Solo si no hay forma de saber qué se publicó, hacer UNA pregunta corta: "¿Qué publicaste en los últimos días?". Nunca inventar datos ni detener la rutina por esto.
+4. **Decidir el post.** Elegir tema + objetivo de venta + formato rotando entre los 4 pilares (ver más abajo). Por defecto aplicar la receta de `referencias/post-util-viral.md` y cargar la skill `contagious` para puntuar STEPPS.
+5. **Producir el creative.** Por defecto en HTML: fotos de Unsplash cinematográficas (cómo buscarlas y bajarlas está en la receta), sistema de `base.css` del post modelo, render con `bash src/render.sh` y revisión de la vista de conjunto antes de seguir. Corregir todo lo que se vea como plantilla de IA (ver reglas de calidad).
+6. **Escribir el paquete** (ver "El paquete de salida"), aplicando las guías de `referencias/`.
+7. **Guardar, mandar y avisar.** Paquete en `valji-marketing/posts/AAAA-MM-DD-<tema>.md`, código en `.../AAAA-MM-DD-<tema>/src/`, finales en `.../final/`. Agregar los pasos de publicación a `valji-marketing/PENDIENTES.md`. Mandarle a Danny la vista de conjunto y los PNG finales, y avisarle que está listo con el caption para pegar.
 
 ---
 
@@ -37,15 +41,15 @@ Esta skill genera un paquete de contenido completo para un post de Instagram de 
 
 La rutina rota entre cuatro pilares, revisando el historial de `valji-marketing/posts/` para no repetir el mismo pilar en posts consecutivos. Cada pilar tiene un objetivo de venta distinto:
 
-1. **Producto directo:** presentar un producto del catálogo de frente — sus características, diferenciadores y precio. El foco es la compra inmediata. Funciona mejor cuando se elige un único producto protagonista y se conecta con el perfil del atleta que más lo necesita.
+1. **Producto directo:** presentar un producto del catálogo de frente, con sus características, diferenciadores y precio. El foco es la compra inmediata. Funciona mejor con un único producto protagonista conectado con el perfil del atleta que más lo necesita.
 
-2. **Educación / valor:** enseñar algo concreto y verificable sobre nutrición deportiva, sobre el cuerpo del atleta o sobre cómo usar un producto correctamente. No es contenido de relleno: cada post educativo termina con un camino de compra. La confianza que genera la educación convierte en ventas diferidas.
+2. **Educación / valor:** enseñar algo concreto y verificable sobre nutrición deportiva, sobre el cuerpo del atleta o sobre cómo usar un producto. Es el pilar del post modelo y el que más alcance le da a una cuenta de ~2.100 seguidores: lo que se guarda y se comparte. Cada post educativo termina con un camino de compra.
 
-3. **Prueba social:** testimonios reales, atletas ticos que usan los productos, resultados en competencias del calendario costarricense. Apoya la credibilidad de la marca y reduce la fricción de la primera compra. Incluir los sellos de confianza que sean relevantes (Cologne List®, NSF, distribuidor exclusivo, 29 años de trayectoria).
+3. **Prueba social:** testimonios reales, atletas ticos que usan los productos, resultados en competencias del calendario costarricense. Incluir los sellos de confianza relevantes (Cologne List®, NSF, Informed Sport, trayectoria desde 1997).
 
-4. **Promo / rifa / urgencia:** descuento con código, rifa de engagement, bundle de productos o campaña ligada a una fecha del calendario deportivo costarricense. No todos los posts son promo; la frecuencia recomendada es uno de cada tres o cuatro posts. Las promos pierden fuerza si se lanzan demasiado seguido.
+4. **Promo / rifa / urgencia:** descuento con código, rifa de engagement, bundle o campaña ligada a una fecha del calendario deportivo. Uno de cada tres o cuatro posts como mucho; las promos pierden fuerza si se lanzan seguido. Confirmar en `app.js` si los códigos están activos.
 
-**Regla de no-repetición:** si en los últimos 3 posts aparece el mismo pilar, elegir uno diferente. **Excepción:** si `valji-marketing/posts/` está vacío (primera corrida), empezar por "producto directo" sin ninguna restricción de no-repetir.
+**Regla de no-repetición:** si en los últimos 3 posts aparece el mismo pilar, producto o ángulo, elegir otro. **Excepción:** si `valji-marketing/posts/` está vacío (primera corrida), empezar por "producto directo" sin restricción.
 
 Todo post de cualquier pilar lleva CTA. El pilar educativo no es excusa para omitir el llamado a la acción.
 
@@ -56,70 +60,75 @@ Todo post de cualquier pilar lleva CTA. El pilar educativo no es excusa para omi
 Llenar esta plantilla completa en cada corrida. No dejar secciones vacías ni con placeholders genéricos. Cada campo es una decisión accionable.
 
 ```
-# Post Valji — [tema] — [fecha]
+# Post Valji · [tema] · [fecha]
+
+> Estado (listo para subir / qué falta), dónde están los finales y cómo se re-renderiza.
 
 ## A. Encabezado
-- Tema · Formato (imagen/carrusel/reel) · Producto u objetivo · Ruta de venta
+- Tema, formato, pilar (y por qué rota respecto a los últimos 3), producto, ancla real, ruta de venta
 
 ## B. Concepto
-[El ángulo del post y por qué vende ahora.]
+[El ángulo, por qué vende ahora, y la tabla STEPPS con puntaje y la palanca a subir.]
 
-## C. Prompt(s) de imagen para ChatGPT
-- Foto de referencia a subir: [ruta exacta del archivo]
-- Prompt (en español): [prompt ultra-detallado siguiendo referencias/prompt-imagen.md]
-- (Carrusel: un prompt por slide + hilo narrativo. Reel: concepto + guion por toma + texto en pantalla + sugerencia de audio.)
+## C. Creative
+[Tabla lámina por lámina: foto, qué dice. Tabla de fotos con autor y licencia. Retoques hechos. Datos que sostienen el texto, con fuente y cuentas.]
 
 ## D. Caption
-[Hook + cuerpo + CTA + hashtags, siguiendo referencias/captions-y-hashtags.md]
-Primer comentario sugerido: [...]
+[Hook + cuerpo + CTA + exactamente 6 hashtags, siguiendo referencias/captions-y-hashtags.md]
+Primer comentario (fijarlo): [...]
 
 ## E. Promo / rifa
-[Mecánica completa si aplica, siguiendo referencias/promos-y-rifas.md. Si no aplica, escribir "Sin promo en este post" y explicar por qué.]
+[Mecánica completa si aplica, siguiendo referencias/promos-y-rifas.md. Si no aplica, "Sin promo en este post" y por qué.]
 
 ## F. Logística
-- Mejor día y hora para publicar
-- Consejo de interacción
+- Día y hora para publicar, historias (con stickers y enlaces), repost de la comunidad, enlace con UTM, interacción, respuesta modelo de WhatsApp y quién contesta el fin de semana
 
 ## G. Gancho de venta medible
-[Acción de conversión objetivo + cómo notar si funcionó.]
+[Acción de conversión objetivo, meta y señales a los 7 días.]
 
 ## H. Alternativas consideradas
-[1-2 ángulos descartados.]
+[1-2 ángulos descartados y por qué.]
 ```
+
+Si el post se hace con ChatGPT en vez de HTML (escena fotográfica sin texto ni producto, o pedido explícito de Danny), la sección C lleva el prompt siguiendo `referencias/prompt-imagen.md`, con una foto de referencia real del repositorio, y se avisa que generar y descargar la imagen es paso manual.
 
 ---
 
 ## Reglas de calidad
 
-Antes de guardar el paquete, verificar que cumple todas estas condiciones. Si alguna falla, corregir antes de entregar.
+Antes de entregar, verificar todas. Si alguna falla, corregir antes.
 
-- **Todo en español.** El caption, el prompt de imagen, las instrucciones de promo, la logística — sin excepción. El prompt de imagen también va en español: el usuario lo pega directamente en ChatGPT.
-- **El prompt de imagen siempre nombra una foto de referencia real.** Una ruta exacta de archivo existente en `assets/img/productos/` o en `valji-marketing/fotos/`. Nunca generar un prompt sin ancla de referencia.
-- **Cada paquete apunta a una ruta de venta concreta.** WhatsApp (wa.me/50686724000), carrito en valjicr.com o las dos. Nunca dejar un post sin camino de compra claro.
-- **Respetar la voz y los colores de `MARCA.md`.** Voseo costarricense natural, terminología técnica cuando el contexto lo pide, sin superlatives vacíos, sin promesas médicas. Paleta Cadence Editorial en las instrucciones visuales. Consultar las listas de palabras SÍ y NO de la sección 5 de `MARCA.md` antes de validar el caption.
-- **No repetir un tema usado en los últimos 3 posts.** Revisar `valji-marketing/posts/` y evitar el pilar, producto o ángulo que ya se usó recientemente.
-- **Un paquete principal, no varios.** La rutina entrega una propuesta principal completa y accionable, no tres borradores a medias. Las alternativas van en la sección H del paquete como ángulos descartados, no como propuestas paralelas.
+- **Todo en español**, en voseo costarricense, sin rayas ni guiones como separador, 0 a 2 emojis. Consultar las listas SÍ y NO de `MARCA.md` §5.
+- **Exactamente 6 hashtags:** #Valji y #ValjiCR fijos + 4 que rotan sin repetir el set del post anterior.
+- **Creative sin tics de IA:** nada de fondo crema, raya antes del rótulo, rótulos en mayúsculas muy espaciadas, índices 01/02/03, filetes divisorios, pastillas con borde fino, productos flotando sobre color plano con sombra difusa, ni la misma retícula repetida en todas las láminas.
+- **Fotos revisadas a tamaño completo:** nada off-brand en pantallas, ropa o fondos (el reloj del post modelo decía "Fat Burning" y se retocó). Licencia Unsplash verificada y autor anotado.
+- **Cada número tiene fuente o cuenta verificable**, y el consejo incluye su límite o riesgo. Sin promesas médicas.
+- **Fechas exactas en el texto** ("el 22 de noviembre"), no relativas, para que no se venzan según el día de publicación.
+- **Datos de producto desde `app.js`:** precio, sabor, cafeína, agotados, marcas activas.
+- **Ruta de venta concreta:** WhatsApp (wa.me/50686724000), valjicr.com o las dos.
+- **Un paquete principal, no varios.** Las alternativas van en la sección H.
 
 ---
 
 ## Casos borde
 
-**`valji-marketing/fotos/` no tiene fotos útiles para el post elegido.** Usar la foto de producto del repositorio en `assets/img/productos/` como referencia para el prompt de imagen. En el paquete, indicar claramente qué archivo usar. Si la foto disponible no es de buena calidad para producir una imagen convincente, señalarlo en la sección C y sugerir qué fotografiar y cómo.
+**No hay foto de Unsplash que sirva para una lámina.** Probar otras búsquedas en inglés (la luz y el encuadre importan más que el tema exacto: "dramatic light", "night", "close up"). Si igual no aparece, usar una lámina de solo tipografía sobre una textura fotográfica (asfalto, gotas, tela) antes que un color plano.
 
-**Un producto no tiene foto de buena calidad en el repositorio.** Marcarlo con una nota en la sección C: "La foto de referencia disponible en `[ruta]` tiene calidad limitada — considerar conseguir una foto mejor del empaque físico antes de publicar." Entregar el paquete de todas formas con la referencia disponible; no bloquear la corrida por esto.
+**Un producto no tiene foto de buena calidad en el repositorio.** Usar la que hay en `assets/img/productos/`, recortada con `getbbox()`, y anotar en la sección C: "La foto disponible en `[ruta]` tiene calidad limitada; conviene fotografiar el empaque físico."
 
-**La información de `MARCA.md` parece desactualizada** (precios que no coinciden, productos que ya no están disponibles, fechas del calendario deportivo que ya pasaron). Trabajar con la información disponible en el documento tal como está. Agregar una nota al final del paquete: "Algunos datos de `MARCA.md` podrían necesitar actualización — revisá [campo específico] antes de publicar." No inventar datos ni hacer suposiciones sobre la situación actual del negocio.
+**La información de `MARCA.md` parece desactualizada** (precios, marcas archivadas, fechas que ya pasaron). Mandan `app.js` para producto y la memoria del proyecto para resultados. Agregar al final del paquete: "Algunos datos de `MARCA.md` podrían necesitar actualización: revisá [campo] antes de publicar."
 
-**`valji-marketing/posts/` está vacío.** Es la primera corrida. Empezar por el pilar "producto directo" sin restricción de no-repetir. Elegir el producto más representativo del catálogo según el contexto actual (temporada, calendario deportivo, producto estrella).
+**`valji-marketing/posts/` está vacío.** Primera corrida: empezar por "producto directo" sin restricción de no-repetir.
 
-**Instagram bloquea el acceso automático.** El comportamiento normal. No detener la rutina. Usar la sección 8 de `MARCA.md` como snapshot del canal y el historial de `valji-marketing/posts/` para inferir el contexto. Si la sección 8 todavía es la plantilla sin completar, inferir el contexto de las secciones 1-7 de `MARCA.md`. En la primera corrida (`posts/` vacío) no hace falta preguntar nada: seguí directo. En las demás corridas, hacer UNA sola pregunta al usuario sobre publicaciones recientes y continuar con la respuesta que dé — o con "sin datos recientes" si el usuario prefiere omitir.
+**Instagram bloquea el acceso automático.** Es lo normal. Usar la sección 8 de `MARCA.md`, el historial de `posts/` y la memoria del proyecto. Preguntar solo si de verdad no hay contexto.
 
 ---
 
 ## Referencias
 
-Para generar cada sección del paquete, leer el archivo de referencia correspondiente antes de escribirla:
+Leer el archivo correspondiente antes de escribir cada parte:
 
-- **Sección C — Prompt(s) de imagen:** leer `.claude/skills/valji-post/referencias/prompt-imagen.md` completo. Seguir la anatomía del prompt (11 elementos en orden canónico), las técnicas de realismo (lente + apertura, luz, texturas) y el checklist de 8 puntos antes de entregar.
-- **Sección D — Caption:** leer `.claude/skills/valji-post/referencias/captions-y-hashtags.md`. Usar la estructura hook → desarrollo → CTA → hashtags, elegir el tipo de hook adecuado, seleccionar el CTA según el objetivo del post, y rotar los hashtags del banco siguiendo las instrucciones de mezcla y rotación.
-- **Sección E — Promo / rifa:** leer `.claude/skills/valji-post/referencias/promos-y-rifas.md`. Si el post lleva promo, elegir el tipo (descuento con código, combo, rifa), llenar la mecánica obligatoria campo por campo, y verificar que el código elegido corresponde a la tabla de la sección 9 de `MARCA.md`. Si el post no lleva promo, explicar brevemente por qué (ritmo de promos, tipo de contenido, post reciente de la misma categoría).
+- **Concepto y creative (B y C):** `.claude/skills/valji-post/referencias/post-util-viral.md`. Elegir el ángulo con los filtros, seguir el arco de 7 láminas + historia, puntuar STEPPS, buscar y procesar las fotos de Unsplash, y aplicar el checklist de rigor.
+- **Caption (D):** `.claude/skills/valji-post/referencias/captions-y-hashtags.md`. Estructura hook, desarrollo, CTA y hashtags; tipos de hook; CTA según objetivo; banco de hashtags.
+- **Promo / rifa (E):** `.claude/skills/valji-post/referencias/promos-y-rifas.md`. Tipo, mecánica campo por campo y código válido según `app.js` y `MARCA.md` §9. Si no hay promo, explicar por qué.
+- **Solo si el creative va por ChatGPT:** `.claude/skills/valji-post/referencias/prompt-imagen.md`. Anatomía del prompt, técnicas de realismo y checklist.
